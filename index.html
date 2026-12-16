@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Idox Grants — Public RFP &amp; Ecosystem Grants Board (grants.idox.studio)</title>
+
+  <!-- Geometric Sri Yantra Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='96' fill='%23FFFFFF' stroke='%231A4D2E' stroke-width='3.5'/%3E%3Ccircle cx='100' cy='100' r='88' fill='none' stroke='%231A4D2E' stroke-width='1.2'/%3E%3Cpolygon points='100,14 18,124 182,124' fill='none' stroke='%231A4D2E' stroke-width='1.8'/%3E%3Cpolygon points='100,36 40,148 160,148' fill='none' stroke='%231A4D2E' stroke-width='1.8'/%3E%3Cpolygon points='100,58 62,166 138,166' fill='none' stroke='%231A4D2E' stroke-width='1.8'/%3E%3Cpolygon points='100,76 74,114 126,114' fill='none' stroke='%231A4D2E' stroke-width='1.8'/%3E%3Cpolygon points='100,186 18,76 182,76' fill='none' stroke='%231A4D2E' stroke-width='1.8'/%3E%3Cpolygon points='100,150 54,36 146,36' fill='none' stroke='%231A4D2E' stroke-width='1.8'/%3E%3Cpolygon points='100,166 44,58 156,58' fill='none' stroke='%231A4D2E' stroke-width='1.8'/%3E%3Cpolygon points='100,124 72,88 128,88' fill='none' stroke='%231A4D2E' stroke-width='1.8'/%3E%3Cpolygon points='100,114 81,96 119,96' fill='none' stroke='%231A4D2E' stroke-width='1.8'/%3E%3Ccircle cx='100' cy='103' r='4' fill='%23A65E38'/%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            cream: '#FAF8F5',
+            card: '#FFFFFF',
+            warmborder: '#E5E2DC',
+            warmsoft: '#F0EDE7',
+            forest: {
+              DEFAULT: '#1A4D2E',
+              dark: '#133A22',
+              soft: '#E8F0EB',
+            },
+            terra: {
+              DEFAULT: '#A65E38',
+              dark: '#8C4B29',
+              soft: '#F6EAE3',
+            },
+            atomone: {
+              DEFAULT: '#2B4C7E',
+              soft: '#EBF1F8',
+            },
+            charcoal: '#1C1F1D',
+            olive: '#5C665B',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1C1F1D;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .grant-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E5E2DC;
+      box-shadow: 0 1px 2px rgba(28, 31, 29, 0.03);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .grant-card:hover {
+      border-color: #CFCAC0;
+      box-shadow: 0 6px 18px rgba(26, 77, 46, 0.06);
+    }
+    .pulse-ticker {
+      background-color: #1A4D2E;
+      color: #FAF8F5;
+      border-bottom: 1px solid #133A22;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .pulse-dot { animation: pulseDot 2.2s ease-in-out infinite; }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #FAF8F5; }
+    ::-webkit-scrollbar-thumb { background: #CFCAC0; border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-forest/15 selection:text-forest">
+
+  <!-- ===================================================================== -->
+  <!-- TOP COMMUNITY PULSE LIVE TICKER BAR                                   -->
+  <!-- ===================================================================== -->
+  <div class="pulse-ticker w-full font-mono text-[11px]" role="region" aria-label="Community Pulse Live Telemetry">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex items-center justify-between gap-4 overflow-x-auto whitespace-nowrap">
+      <div class="flex items-center gap-4 sm:gap-6">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot shadow-[0_0_6px_#34d399] shrink-0"></span>
+          <span class="text-[#C8D8CE]">GNO MAINNET (gnoland-1):</span>
+          <span id="tk-gno-main" class="font-semibold text-white">syncing…</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="text-[#C8D8CE]">ONYX TESTNET:</span>
+          <span id="tk-gno-onyx" class="font-semibold text-white">syncing…</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="text-[#C8D8CE]">LIVE VAULTS:</span>
+          <span id="tk-vaults" class="font-semibold text-emerald-300">syncing…</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <a
+          href="https://atom.one"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold transition-colors"
+        >
+          <span>AtomOne Ecosystem</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a
+          href="https://ehartman85.github.io/gnoland-atone-tracker/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-terra hover:bg-terra-dark text-white font-semibold transition-colors"
+        >
+          <span>Pulse Tracker</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- STICKY CROSS-PORTAL NAVIGATION HEADER                                 -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-30 bg-card/95 backdrop-blur-md border-b border-warmborder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+
+      <!-- Left: Brand Mark + Cross-Portal Links -->
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="https://grants.idox.studio" class="flex items-center gap-2.5">
+          <svg viewBox="0 0 200 200" width="38" height="38" xmlns="http://www.w3.org/2000/svg" aria-label="Idox Sri Yantra Emblem" class="shrink-0">
+            <circle cx="100" cy="100" r="96" fill="#FFFFFF" stroke="#1A4D2E" stroke-width="3.5"/>
+            <circle cx="100" cy="100" r="88" fill="none" stroke="#1A4D2E" stroke-width="1.2"/>
+            <polygon points="100,14 18,124 182,124" fill="none" stroke="#1A4D2E" stroke-width="1.8"/>
+            <polygon points="100,36 40,148 160,148" fill="none" stroke="#1A4D2E" stroke-width="1.8"/>
+            <polygon points="100,58 62,166 138,166" fill="none" stroke="#1A4D2E" stroke-width="1.8"/>
+            <polygon points="100,76 74,114 126,114" fill="none" stroke="#1A4D2E" stroke-width="1.8"/>
+            <polygon points="100,186 18,76 182,76" fill="none" stroke="#1A4D2E" stroke-width="1.8"/>
+            <polygon points="100,150 54,36 146,36" fill="none" stroke="#1A4D2E" stroke-width="1.8"/>
+            <polygon points="100,166 44,58 156,58" fill="none" stroke="#1A4D2E" stroke-width="1.8"/>
+            <polygon points="100,124 72,88 128,88" fill="none" stroke="#1A4D2E" stroke-width="1.8"/>
+            <polygon points="100,114 81,96 119,96" fill="none" stroke="#1A4D2E" stroke-width="1.8"/>
+            <circle cx="100" cy="103" r="4" fill="#A65E38"/>
+          </svg>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-base sm:text-lg font-bold tracking-tight text-charcoal leading-none">Idox Grants</span>
+              <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-warmsoft text-olive border border-warmborder hidden sm:inline">grants.idox.studio</span>
+            </div>
+            <div class="text-[11px] text-olive hidden sm:block mt-0.5">Gno.land · Idox · AtomOne Public RFPs</div>
+          </div>
+        </a>
+
+        <!-- Desktop Portal Links -->
+        <nav class="hidden md:flex items-center gap-1 ml-2 pl-3 border-l border-warmborder text-xs font-semibold">
+          <a href="https://idox.studio" class="px-3 py-1.5 rounded-lg text-olive hover:text-charcoal hover:bg-cream transition-colors">Hub</a>
+          <a href="https://grants.idox.studio" aria-current="page" class="px-3 py-1.5 rounded-lg bg-forest-soft text-forest border border-forest/15">Grants</a>
+          <a href="https://launchpad.idox.studio" class="px-3 py-1.5 rounded-lg text-olive hover:text-charcoal hover:bg-cream transition-colors">Launchpad</a>
+        </nav>
+      </div>
+
+      <!-- Right: Network Switcher + Demo Mode + Adena Wallet -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Mainnet / Onyx Switcher -->
+        <div class="inline-flex items-center rounded-full bg-warmsoft border border-warmborder p-0.5 text-[11px] font-mono">
+          <button id="net-btn-mainnet" onclick="switchNetwork('mainnet')" class="px-2.5 py-1 rounded-full font-semibold transition-colors bg-forest text-white">
+            Mainnet gnoland-1
+          </button>
+          <button id="net-btn-onyx" onclick="switchNetwork('onyx')" class="px-2.5 py-1 rounded-full font-semibold transition-colors text-olive hover:text-charcoal">
+            Onyx onyx-1
+          </button>
+        </div>
+
+        <!-- Demo Mode Toggle -->
+        <button
+          id="demo-toggle-btn"
+          onclick="toggleDemoMode()"
+          class="px-3 py-1.5 rounded-xl border border-warmborder bg-cream hover:bg-warmsoft text-charcoal text-xs font-semibold transition-colors"
+          title="Preview verified Soulbound credential state without a live wallet"
+        >
+          Demo Mode: OFF
+        </button>
+
+        <!-- Adena Wallet Connect Button + Credential Status Badge -->
+        <button
+          id="adena-connect-btn"
+          onclick="connectAdena()"
+          class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-forest hover:bg-forest-dark text-white text-xs font-semibold transition-colors"
+        >
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+          <span id="adena-btn-label" class="font-mono">Connect Adena</span>
+          <span id="adena-cred-badge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Cross-Portal Nav -->
+    <div class="md:hidden border-t border-warmborder px-4 py-1.5 flex items-center gap-2 text-xs font-semibold bg-cream/70">
+      <a href="https://idox.studio" class="px-2.5 py-1 rounded-lg text-olive">Hub</a>
+      <a href="https://grants.idox.studio" class="px-2.5 py-1 rounded-lg bg-forest-soft text-forest">Grants</a>
+      <a href="https://launchpad.idox.studio" class="px-2.5 py-1 rounded-lg text-olive">Launchpad</a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT                                                          -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-7 space-y-6">
+
+    <!-- 1. HERO & LIVE RPC STATS STRIP -->
+    <section class="space-y-5">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="max-w-3xl space-y-2">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-forest-soft border border-forest/15 text-forest font-mono text-[11px] font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-forest"></span>
+            <span id="hero-chain-badge">Live on Gno.land Mainnet (gnoland-1)</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-charcoal">
+            Public RFP &amp; Ecosystem Grants Board
+          </h1>
+          <p class="text-sm text-olive leading-relaxed">
+            Milestone-gated RFPs curated across <strong class="text-charcoal font-semibold">Gno.land</strong>, <strong class="text-charcoal font-semibold">Idox</strong>, and <strong class="text-charcoal font-semibold">AtomOne</strong>. Capital unlocks step-by-step via deterministic <code class="font-mono text-forest">idox</code> escrow vaults, Soulbound <code class="font-mono text-forest">idox_creds</code> verification, and credential-gated <code class="font-mono text-forest">idox_rooms</code> discussion threads.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <a
+            id="gnoweb-idox-link"
+            href="https://gno.land/r/g1stjpk272rj9nfsca8q7yzeesp7nfv0ysz08mne/idox"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3.5 py-2 rounded-xl bg-card border border-warmborder hover:bg-warmsoft text-charcoal font-mono text-xs font-semibold transition-colors"
+          >
+            idox Realm ↗
+          </a>
+          <a
+            id="gnoweb-rooms-link"
+            href="https://gno.land/r/g1stjpk272rj9nfsca8q7yzeesp7nfv0ysz08mne/idox_rooms"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3.5 py-2 rounded-xl bg-card border border-warmborder hover:bg-warmsoft text-charcoal font-mono text-xs font-semibold transition-colors"
+          >
+            idox_rooms ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Formal RFP Intake Banner (Anti-Spam Governance Notice — No Public Post RFP Button) -->
+      <div class="rounded-2xl bg-forest-soft/75 border border-forest/20 px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <span class="w-7 h-7 rounded-lg bg-forest text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5" aria-hidden="true">i</span>
+          <div class="text-xs leading-relaxed text-charcoal">
+            <span class="font-bold text-forest">Formal RFP Intake:</span>
+            Public RFP creation is intentionally gated off-chain—via <code class="font-mono text-forest">gnolang/grants</code> PR, AtomOne Governance, or Idox GovDAO review—to prevent realm spamming and ensure every listed bounty has verified funding and clear KPIs.
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0 font-mono text-[11px]">
+          <a
+            href="https://github.com/gnolang/grants"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3 py-1.5 rounded-lg bg-card border border-forest/20 hover:bg-forest hover:text-white text-forest font-semibold transition-colors"
+          >
+            gnolang/grants ↗
+          </a>
+          <a
+            href="https://github.com/ehartman85/IDOX"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3 py-1.5 rounded-lg bg-card border border-forest/20 hover:bg-forest hover:text-white text-forest font-semibold transition-colors"
+          >
+            ehartman85/IDOX ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- 4 Live Hero Stat Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="grant-card rounded-2xl p-4">
+          <div class="text-xs font-medium text-olive">Curated Open RFPs</div>
+          <div class="font-mono text-2xl font-bold text-charcoal mt-1">9</div>
+          <div class="font-mono text-[11px] text-forest mt-0.5">3 Gno.land · 3 Idox · 3 AtomOne</div>
+        </div>
+
+        <div class="grant-card rounded-2xl p-4">
+          <div class="text-xs font-medium text-olive">Total RFP Pool</div>
+          <div class="font-mono text-2xl font-bold text-forest mt-1">110,000 GNOT</div>
+          <div class="font-mono text-[11px] text-olive mt-0.5">Incl. GNOT / ATONE cross-chain</div>
+        </div>
+
+        <div class="grant-card rounded-2xl p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-olive">Live Escrow Vaults</span>
+            <span id="stat-vaults-source" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-forest-soft text-forest font-semibold">RPC</span>
+          </div>
+          <div id="stat-active-vaults" class="font-mono text-2xl font-bold text-charcoal mt-1">—</div>
+          <div id="stat-vaults-sub" class="font-mono text-[11px] text-olive mt-0.5">Querying idox:json/vaults…</div>
+        </div>
+
+        <div class="grant-card rounded-2xl p-4">
+          <div class="text-xs font-medium text-olive">Escrowed On-Chain</div>
+          <div id="stat-escrowed-gnot" class="font-mono text-2xl font-bold text-terra mt-1">—</div>
+          <div class="font-mono text-[11px] text-olive mt-0.5">Verified via vm/qrender</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FILTER BAR (SOURCE TABS + CATEGORY DROPDOWN + SEARCH) -->
+    <section class="grant-card rounded-2xl p-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <!-- Source Tabs -->
+        <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filter RFPs by Ecosystem Source">
+          <button data-source="ALL" onclick="setSourceFilter('ALL')" class="src-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors bg-forest text-white">
+            All RFPs (9)
+          </button>
+          <button data-source="Gno.land" onclick="setSourceFilter('Gno.land')" class="src-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors bg-cream text-olive hover:text-charcoal border border-warmborder">
+            Gno.land (3)
+          </button>
+          <button data-source="Idox" onclick="setSourceFilter('Idox')" class="src-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors bg-cream text-olive hover:text-charcoal border border-warmborder">
+            Idox (3)
+          </button>
+          <button data-source="AtomOne" onclick="setSourceFilter('AtomOne')" class="src-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors bg-cream text-olive hover:text-charcoal border border-warmborder">
+            AtomOne (3)
+          </button>
+        </div>
+
+        <!-- Category Dropdown + Keyword Search -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <select
+            id="cat-filter"
+            onchange="renderRfpGrid()"
+            aria-label="Filter by Category"
+            class="px-3 py-2 rounded-xl bg-cream border border-warmborder text-xs font-medium text-charcoal focus:outline-none focus:border-forest"
+          >
+            <option value="All">Category: All</option>
+            <option value="Infrastructure">Infrastructure</option>
+            <option value="Security & Guardrails">Security &amp; Guardrails</option>
+            <option value="Cross-Chain & Oracles">Cross-Chain &amp; Oracles</option>
+            <option value="Tooling & SDK">Tooling &amp; SDK</option>
+            <option value="DeFi & Credit">DeFi &amp; Credit</option>
+          </select>
+
+          <div class="relative w-full sm:w-64">
+            <svg class="w-4 h-4 text-olive absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+            <input
+              id="rfp-search"
+              type="text"
+              oninput="renderRfpGrid()"
+              placeholder="Search ID, title, or cred..."
+              class="w-full pl-9 pr-3 py-2 rounded-xl bg-cream border border-warmborder text-xs text-charcoal placeholder:text-olive/70 focus:outline-none focus:border-forest"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PUBLIC RFP BOARD GRID -->
+    <section>
+      <div id="rfp-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <div id="rfp-empty" class="hidden grant-card rounded-2xl p-10 text-center space-y-2">
+        <div class="text-sm font-bold text-charcoal">No matching RFPs found</div>
+        <p class="text-xs text-olive">Try clearing your search term or selecting a different ecosystem tab or category.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-warmborder bg-card/80 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-xs text-olive">
+      <div class="font-mono">
+        Idox Grants · Backed by <span class="text-forest font-semibold">idox</span>, <span class="text-forest font-semibold">idox_creds</span>, <span class="text-forest font-semibold">idox_rooms</span> &amp; <span class="text-forest font-semibold">idox_pools</span>
+      </div>
+      <div class="flex items-center gap-4 font-mono">
+        <a href="https://github.com/gnolang/grants" target="_blank" rel="noopener noreferrer" class="hover:text-forest">gnolang/grants ↗</a>
+        <a href="https://atom.one" target="_blank" rel="noopener noreferrer" class="hover:text-forest">atom.one ↗</a>
+        <a href="https://github.com/ehartman85/IDOX" target="_blank" rel="noopener noreferrer" class="hover:text-forest">ehartman85/IDOX ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OVER RFP DETAIL & LIVE ON-CHAIN DISCUSSION DRAWER               -->
+  <!-- ===================================================================== -->
+  <div id="drawer-backdrop" onclick="closeRfpDrawer()" class="fixed inset-0 bg-charcoal/45 backdrop-blur-[1px] z-40 hidden"></div>
+  <aside id="rfp-drawer" class="fixed top-0 right-0 h-full w-full max-w-xl bg-card border-l border-warmborder z-50 transform translate-x-full transition-transform duration-200 flex flex-col shadow-2xl">
+    <!-- Drawer Header -->
+    <div class="px-5 py-4 border-b border-warmborder bg-cream flex items-start justify-between gap-3">
+      <div class="space-y-1.5">
+        <div id="dr-badges" class="flex flex-wrap items-center gap-1.5"></div>
+        <h2 id="dr-title" class="text-base font-bold text-charcoal leading-snug">RFP Title</h2>
+      </div>
+      <button onclick="closeRfpDrawer()" class="p-1.5 rounded-lg bg-card border border-warmborder hover:bg-warmsoft text-charcoal text-xs font-bold shrink-0" aria-label="Close drawer">✕</button>
+    </div>
+
+    <!-- Drawer Body -->
+    <div class="flex-1 overflow-y-auto p-5 space-y-6 text-xs">
+      <!-- Meta Strip -->
+      <div class="grid grid-cols-3 gap-2.5">
+        <div class="p-3 rounded-xl bg-cream border border-warmborder">
+          <div class="text-[10px] text-olive uppercase font-mono">Funding Pool</div>
+          <div id="dr-budget" class="font-mono text-sm font-bold text-forest mt-0.5">—</div>
+        </div>
+        <div class="p-3 rounded-xl bg-cream border border-warmborder">
+          <div class="text-[10px] text-olive uppercase font-mono">Tranches</div>
+          <div id="dr-milestones-count" class="font-mono text-sm font-bold text-charcoal mt-0.5">—</div>
+        </div>
+        <div class="p-3 rounded-xl bg-cream border border-warmborder">
+          <div class="text-[10px] text-olive uppercase font-mono">Required Cred</div>
+          <div id="dr-cred" class="font-mono text-sm font-bold text-terra mt-0.5">—</div>
+        </div>
+      </div>
+
+      <!-- Specification -->
+      <div class="space-y-1.5">
+        <h3 class="text-[11px] font-bold uppercase tracking-wider text-olive font-mono">Specification &amp; Deliverables</h3>
+        <p id="dr-summary" class="text-charcoal leading-relaxed text-xs sm:text-sm"></p>
+      </div>
+
+      <!-- KPI & Milestone Tranche Breakdown -->
+      <div class="space-y-2.5">
+        <h3 class="text-[11px] font-bold uppercase tracking-wider text-olive font-mono">KPI &amp; Milestone Tranche Breakdown</h3>
+        <div id="dr-kpis" class="space-y-2"></div>
+      </div>
+
+      <!-- Primary CTA Row -->
+      <div class="flex flex-wrap items-center gap-2 pt-1">
+        <button id="dr-apply-btn" class="flex-1 py-2.5 px-4 rounded-xl bg-forest hover:bg-forest-dark text-white font-semibold transition-colors">
+          Submit Proposal
+        </button>
+        <a id="dr-external-link" href="https://github.com/gnolang/grants" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-xl bg-cream border border-warmborder hover:bg-warmsoft text-charcoal font-mono font-semibold transition-colors">
+          Formal Intake ↗
+        </a>
+      </div>
+
+      <!-- Live On-Chain Discussion (idox_rooms:json/room/board-1) -->
+      <div class="pt-4 border-t border-warmborder space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-charcoal font-mono">Live On-Chain Discussion (<span id="dr-room-realm">idox_rooms</span>)</h3>
+            <p class="text-[11px] text-olive">Polled from <code class="font-mono">:json/room/board-1</code> via <code class="font-mono">abci_query</code></p>
+          </div>
+          <button onclick="fetchRoomDiscussion()" class="px-2.5 py-1 rounded-lg bg-cream border border-warmborder hover:bg-warmsoft font-mono text-[11px] font-semibold text-charcoal">
+            ↻ Refresh
+          </button>
+        </div>
+
+        <div id="dr-discussion-list" class="space-y-2.5"></div>
+
+        <!-- Wallet-Aware Credential Gating Box -->
+        <div id="dr-gate-box" class="p-4 rounded-xl bg-cream border border-warmborder space-y-3"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: SUBMIT PROPOSAL                                              -->
+  <!-- ===================================================================== -->
+  <div id="modal-proposal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/50 backdrop-blur-[1px]">
+    <div class="bg-card border border-warmborder rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-cream border-b border-warmborder flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-bold text-charcoal">Submit Grant Proposal</h3>
+          <p id="prop-rfp-name" class="text-[11px] text-olive mt-0.5 truncate max-w-sm font-mono">RFP</p>
+        </div>
+        <button onclick="closeModal('modal-proposal')" class="px-2 py-1 rounded-lg bg-card border border-warmborder text-xs font-bold text-charcoal">✕</button>
+      </div>
+      <form onsubmit="handleSubmitProposal(event)" class="p-5 space-y-3.5 text-xs">
+        <div>
+          <label class="block font-semibold text-charcoal mb-1">Applicant Gno Address</label>
+          <input id="prop-addr" type="text" required placeholder="g1..." class="w-full px-3 py-2 rounded-xl bg-cream border border-warmborder font-mono text-charcoal focus:outline-none focus:border-forest" />
+        </div>
+        <div>
+          <label class="block font-semibold text-charcoal mb-1">GitHub / Repository Link</label>
+          <input id="prop-github" type="url" required placeholder="https://github.com/your-org/your-repo" class="w-full px-3 py-2 rounded-xl bg-cream border border-warmborder font-mono text-charcoal focus:outline-none focus:border-forest" />
+        </div>
+        <div>
+          <label class="block font-semibold text-charcoal mb-1">Proposed Milestone Breakdown</label>
+          <textarea id="prop-milestones" rows="2" required placeholder="M1 (30%): Spec & tests · M2 (40%): Realm/SDK build · M3 (30%): Mainnet deploy" class="w-full px-3 py-2 rounded-xl bg-cream border border-warmborder text-charcoal focus:outline-none focus:border-forest"></textarea>
+        </div>
+        <div>
+          <label class="block font-semibold text-charcoal mb-1">Notes / IPFS Spec CID (Optional)</label>
+          <input id="prop-notes" type="text" placeholder="ipfs://Qm... or implementation notes" class="w-full px-3 py-2 rounded-xl bg-cream border border-warmborder font-mono text-charcoal focus:outline-none focus:border-forest" />
+        </div>
+
+        <!-- Source-specific Formal Governance / PR Callout -->
+        <div id="prop-formal-callout" class="p-3 rounded-xl bg-forest-soft border border-forest/20 text-forest flex items-center justify-between gap-2">
+          <span id="prop-formal-text">Also open a formal PR at github.com/gnolang/grants.</span>
+          <a id="prop-formal-link" href="https://github.com/gnolang/grants" target="_blank" rel="noopener noreferrer" class="font-mono font-bold underline shrink-0">Open ↗</a>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('modal-proposal')" class="px-4 py-2 rounded-xl bg-cream border border-warmborder text-charcoal font-semibold">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-forest hover:bg-forest-dark text-white font-semibold transition-colors">
+            Post Proposal to board-1
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: REQUEST VERIFICATION (USER-FACING, NON-ADMIN)                -->
+  <!-- ===================================================================== -->
+  <div id="modal-verify" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/50 backdrop-blur-[1px]">
+    <div class="bg-card border border-warmborder rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-cream border-b border-warmborder flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-bold text-charcoal">Request Soulbound Verification</h3>
+          <p class="text-[11px] text-olive mt-0.5">Non-transferable credential review on <code class="font-mono">idox_creds</code></p>
+        </div>
+        <button onclick="closeModal('modal-verify')" class="px-2 py-1 rounded-lg bg-card border border-warmborder text-xs font-bold text-charcoal">✕</button>
+      </div>
+      <form onsubmit="handleVerificationRequest(event)" class="p-5 space-y-3.5 text-xs">
+        <div class="p-3 rounded-xl bg-forest-soft/80 border border-forest/15 text-forest leading-relaxed">
+          Credentials are Soulbound GRC721 tokens issued by verified DAO/protocol reviewers. Once approved, on-chain posting in <code class="font-mono">idox_rooms</code> and milestone submissions unlock automatically.
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-charcoal mb-1">Role / Credential</label>
+            <select id="ver-role" class="w-full px-3 py-2 rounded-xl bg-cream border border-warmborder font-mono text-charcoal">
+              <option value="gno_builder">gno_builder</option>
+              <option value="go_engineer">go_engineer</option>
+              <option value="crypto_eng">crypto_eng</option>
+              <option value="cosmos_relayer">cosmos_relayer</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-charcoal mb-1">Jurisdiction / Handle</label>
+            <input id="ver-handle" type="text" required placeholder="e.g., @gnobuilder / US-FL" class="w-full px-3 py-2 rounded-xl bg-cream border border-warmborder font-mono text-charcoal" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-charcoal mb-1">Off-Chain Proof Link (GitHub / Portfolio / License)</label>
+          <input id="ver-proof" type="url" required placeholder="https://github.com/your-handle" class="w-full px-3 py-2 rounded-xl bg-cream border border-warmborder font-mono text-charcoal" />
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('modal-verify')" class="px-4 py-2 rounded-xl bg-cream border border-warmborder text-charcoal font-semibold">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-terra hover:bg-terra-dark text-white font-semibold transition-colors">
+            Submit Request
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC                                                     -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. NETWORK & REALM CONFIGURATION
+    const ADMIN_ADDR = 'g1stjpk272rj9nfsca8q7yzeesp7nfv0ysz08mne';
+
+    const NETWORKS = {
+      mainnet: {
+        id: 'mainnet',
+        label: 'Gno.land Mainnet (gnoland-1)',
+        chainId: 'gnoland-1',
+        rpcUrl: 'https://rpc.gno.land:443',
+        gnowebBase: 'https://gno.land',
+        idox: 'gno.land/r/g1stjpk272rj9nfsca8q7yzeesp7nfv0ysz08mne/idox',
+        idoxCreds: 'gno.land/r/g1stjpk272rj9nfsca8q7yzeesp7nfv0ysz08mne/idox_creds',
+        idoxRooms: 'gno.land/r/g1stjpk272rj9nfsca8q7yzeesp7nfv0ysz08mne/idox_rooms',
+        idoxPools: 'gno.land/r/g1stjpk272rj9nfsca8q7yzeesp7nfv0ysz08mne/idox_pools',
+        roomsLabel: 'idox_rooms'
+      },
+      onyx: {
+        id: 'onyx',
+        label: 'Onyx Testnet (onyx-1)',
+        chainId: 'onyx-1',
+        rpcUrl: 'https://rpc.onyx.testnets.gno.land:443',
+        gnowebBase: 'https://onyx.testnets.gno.land',
+        idox: 'gno.land/r/g1stjpk272rj9nfsca8q7yzeesp7nfv0ysz08mne/idox',
+        idoxCreds: 'gno.land/r/g1stjpk272rj9nfsca8q7yzeesp7nfv0ysz08mne/idox_creds',
+        idoxRooms: 'gno.land/r/g1stjpk272rj9nfsca8q7yzeesp7nfv0ysz08mne/idox_rooms_v3',
+        idoxPools: null,
+        roomsLabel: 'idox_rooms_v3'
+      }
+    };
+
+    // 2. CURATED PUBLIC RFPs — STRICTLY 3 SOURCES (Gno.land, Idox, AtomOne)
+    const RFPS = [
+      // --- Gno.land (3) ---
+      {
+        id: 'GNO-RFP-01',
+        title: 'Reusable Pure Guardrail Library (p/idoxguard)',
+        source: 'Gno.land',
+        category: 'Security & Guardrails',
+        budgetLabel: '15,000 GNOT',
+        milestones: 3,
+        cred: 'gno_builder',
+        summary: 'Extract deterministic spend ceilings, rolling 24h limits, cooldowns, and circuit breakers into a zero-dependency pure Gno package any realm can import.',
+        kpis: [
+          'Zero-dependency p/idoxguard pure package with clean Gno 0.9 interfaces',
+          'Deterministic MaxSinglePayout, rolling 24h DailySpendLimit & CooldownBlocks tests',
+          'Mainnet gnoland-1 deployment + DAO treasury integration guide'
+        ],
+        formalUrl: 'https://github.com/gnolang/grants',
+        formalLabel: 'Open gnolang/grants PR ↗'
+      },
+      {
+        id: 'GNO-RFP-02',
+        title: 'Native gnoclient Go Signer & Session Key SDK',
+        source: 'Gno.land',
+        category: 'Tooling & SDK',
+        budgetLabel: '12,000 GNOT',
+        milestones: 3,
+        cred: 'go_engineer',
+        summary: 'Replace CLI gnokey shelling with a lean native Go gnoclient signer supporting scoped session keys and deterministic policy firewalls.',
+        kpis: [
+          'Native Go gnoclient transaction builder & signer with zero CLI subprocesses',
+          'Scoped session key rotation + local policy.json firewall middleware',
+          'End-to-end integration tests against gnodev and onyx-1'
+        ],
+        formalUrl: 'https://github.com/gnolang/grants',
+        formalLabel: 'Open gnolang/grants PR ↗'
+      },
+      {
+        id: 'GNO-RFP-03',
+        title: 'Gno.land GovDAO Proposal & Treasury Automation',
+        source: 'Gno.land',
+        category: 'Infrastructure',
+        budgetLabel: '18,000 GNOT',
+        milestones: 4,
+        cred: 'gno_builder',
+        summary: 'Build milestone-gated treasury disbursements compatible with r/gov/dao execution hooks so DAOs avoid multisig bottlenecks on routine grants.',
+        kpis: [
+          'r/gov/dao proposal executor adapter for milestone-gated grant vaults',
+          'Automated tranche release hooks with emergency pause & clawback',
+          'Full adversarial test suite covering unauthorized proposal execution',
+          'Live reference deployment & documentation on gnoland-1'
+        ],
+        formalUrl: 'https://github.com/gnolang/grants',
+        formalLabel: 'Open gnolang/grants PR ↗'
+      },
+
+      // --- Idox (3) ---
+      {
+        id: 'IDOX-RFP-01',
+        title: 'Client-Side E2EE Key Rotation for PRIVATE_VAULT Rooms',
+        source: 'Idox',
+        category: 'Security & Guardrails',
+        budgetLabel: '8,500 GNOT',
+        milestones: 3,
+        cred: 'crypto_eng',
+        summary: 'Implement browser/CLI key wrapping and epoch rotation for p/rooms PRIVATE_VAULT mode gated by active idox_creds SBTs.',
+        kpis: [
+          'X25519 key-wrapping & rolling IPFS HeadCID specification',
+          'Automatic epoch key rotation triggered on idox_creds revocation',
+          'Browser SDK compatible with Adena Wallet + unit test suite'
+        ],
+        formalUrl: 'https://github.com/ehartman85/IDOX',
+        formalLabel: 'Idox GovDAO / Repo ↗'
+      },
+      {
+        id: 'IDOX-RFP-02',
+        title: 'Native GNOT x402 Selective-Disclosure Dossier Gateway',
+        source: 'Idox',
+        category: 'DeFi & Credit',
+        budgetLabel: '7,500 GNOT',
+        milestones: 3,
+        cred: 'go_engineer',
+        summary: 'Harden the zero-key gnolang/x402 HTTP 402 server for pay-per-dossier verification of idox_creds and idox_appraisal SHA-256 hashes with replay protection.',
+        kpis: [
+          'Zero-key Go HTTP 402 server verifying native ugnot mainnet transfers',
+          'Replay-protected receipt ledger with configurable TTL & rate limits',
+          'Live integration with idox_creds & idox_appraisal X402Slug fields'
+        ],
+        formalUrl: 'https://github.com/ehartman85/IDOX',
+        formalLabel: 'Idox GovDAO / Repo ↗'
+      },
+      {
+        id: 'IDOX-RFP-03',
+        title: 'Multi-Vertical Risk Memo & Pool Analytics Indexer',
+        source: 'Idox',
+        category: 'DeFi & Credit',
+        budgetLabel: '6,000 GNOT',
+        milestones: 2,
+        cred: 'gno_builder',
+        summary: 'Surface live Senior/Junior tranche fill rates, contingency sleeves, and Gnosh/agent risk memos from idox_pools into idox.studio.',
+        kpis: [
+          'Structured JSON indexer polling idox_pools tranches & risk memos',
+          'Live analytics widgets integrated cleanly into idox.studio & Launchpad'
+        ],
+        formalUrl: 'https://github.com/ehartman85/IDOX',
+        formalLabel: 'Idox GovDAO / Repo ↗'
+      },
+
+      // --- AtomOne (3) ---
+      {
+        id: 'ATONE-RFP-01',
+        title: 'Decentralized ATONE-to-PHOTON Burn Relayer & Light Proof',
+        source: 'AtomOne',
+        category: 'Cross-Chain & Oracles',
+        budgetLabel: '14,000 GNOT / ATONE',
+        milestones: 3,
+        cred: 'cosmos_relayer',
+        summary: 'Watch finalized AtomOne MsgMintPhoton burns, derive secp256k1 g1... addresses deterministically, and submit verifiable burn proofs to Gno.land.',
+        kpis: [
+          'Deterministic secp256k1 atone1... to g1... address derivation library',
+          'Decentralized MsgMintPhoton burn watcher with replay-safe proof submission',
+          'End-to-end testnet relay verified between atomone-1 and Gno.land'
+        ],
+        formalUrl: 'https://atom.one',
+        formalLabel: 'AtomOne Governance ↗'
+      },
+      {
+        id: 'ATONE-RFP-02',
+        title: 'AtomOne Governance Voter Snapshot & Exclusion Verifier',
+        source: 'AtomOne',
+        category: 'Infrastructure',
+        budgetLabel: '9,000 GNOT / ATONE',
+        milestones: 2,
+        cred: 'cosmos_relayer',
+        summary: 'Reproducible open-source script and Merkle proof generator for direct atone1... governance voters, excluding validator operators and CEX custodial wallets.',
+        kpis: [
+          'Deterministic CLI snapshotter excluding atonevaloper1... & CEX addresses',
+          'Verifiable Merkle root & proof generator compatible with Gno claim realms'
+        ],
+        formalUrl: 'https://atom.one',
+        formalLabel: 'AtomOne Governance ↗'
+      },
+      {
+        id: 'ATONE-RFP-03',
+        title: 'Cross-Ecosystem ICS / IBC Settlement Watchdog',
+        source: 'AtomOne',
+        category: 'Cross-Chain & Oracles',
+        budgetLabel: '20,000 GNOT / ATONE',
+        milestones: 4,
+        cred: 'crypto_eng',
+        summary: 'Escrow-backed relayer collateral and settlement watchdog verifying AtomOne <-> Gno.land state finality before releasing cross-chain fee tranches.',
+        kpis: [
+          'Relayer collateral & finality verification specification',
+          'Light-client state-root & IBC packet proof verifier in Gno / Go',
+          'Automated slashing/holdback guardrails on stalled or invalid relays',
+          'Live multi-relayer soak test between AtomOne and Gno.land'
+        ],
+        formalUrl: 'https://atom.one',
+        formalLabel: 'AtomOne Governance ↗'
+      }
+    ];
+
+    const FALLBACK_POSTS = [
+      {
+        sender: 'g1stjpk272rj9nfsca8q7yzeesp7nfv0ysz08mne',
+        body_or_cid: 'IDOX Protocol rooms live on Gno.land Mainnet (gnoland-1). Verified builders can post RFP questions or milestone proposals to board-1.',
+        block_height: 2327693
+      },
+      {
+        sender: 'g19vhjvvuzkf483arqmhyqty2zalz7m4cxzw03ep',
+        body_or_cid: 'Scoped agent-session-1 active on board-1. Monitoring milestone proofs and proposal specs.',
+        block_height: 2327710
+      }
+    ];
+
+    // 3. APPLICATION STATE
+    const state = {
+      netKey: 'mainnet',
+      sourceFilter: 'ALL',
+      demoMode: false,
+      adenaAddress: null,
+      hasCredential: false,
+      activeRfpId: null,
+      roomPosts: [...FALLBACK_POSTS]
+    };
+
+    function getNet() { return NETWORKS[state.netKey]; }
+    function shortAddr(a) { return (!a || a.length < 14) ? (a || '—') : `${a.slice(0, 8)}...${a.slice(-4)}`; }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    async function fetchWithTimeout(url, opts = {}, ms = 4500) {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), ms);
+      try { return await fetch(url, { ...opts, signal: ctrl.signal }); }
+      finally { clearTimeout(t); }
+    }
+
+    async function abciQuery(path, dataStr) {
+      const res = await fetchWithTimeout(getNet().rpcUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          jsonrpc: '2.0',
+          id: 1,
+          method: 'abci_query',
+          params: { path, data: utf8ToBase64(dataStr) }
+        })
+      });
+      const json = await res.json();
+      const b64 = json?.result?.response?.ResponseBase?.Data;
+      if (!b64) return null;
+      return base64ToUtf8(b64);
+    }
+
+    function showToast(msg, type = 'info') {
+      const c = document.getElementById('toast-container');
+      const cls = {
+        info: 'bg-card border-warmborder text-charcoal',
+        success: 'bg-forest-soft border-forest/30 text-forest',
+        warn: 'bg-terra-soft border-terra/30 text-terra'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl border text-xs font-medium shadow-lg transition-opacity ${cls[type] || cls.info}`;
+      el.textContent = msg;
+      c.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 250); }, 3600);
+    }
+
+    // 4. LIVE TELEMETRY & RPC POLLER
+    async function refreshPulseTicker() {
+      const fmtHeight = (n) => '#' + Number(n).toLocaleString();
+      const pollStatus = async (rpcUrl, elId) => {
+        try {
+          const res = await fetchWithTimeout(`${rpcUrl}/status`, {}, 4500);
+          const json = await res.json();
+          const h = json?.result?.sync_info?.latest_block_height;
+          if (h) document.getElementById(elId).textContent = fmtHeight(h);
+        } catch (_) {
+          const el = document.getElementById(elId);
+          if (el && el.textContent === 'syncing…') el.textContent = 'offline';
+        }
+      };
+      await Promise.all([
+        pollStatus('https://rpc.gno.land:443', 'tk-gno-main'),
+        pollStatus('https://rpc.onyx.testnets.gno.land:443', 'tk-gno-onyx')
+      ]);
+    }
+
+    async function fetchVaultStats() {
+      const net = getNet();
+      try {
+        const raw = await abciQuery('vm/qrender', `${net.idox}:json/vaults`);
+        if (raw && raw.trim().startsWith('{')) {
+          const parsed = JSON.parse(raw);
+          const vaults = Array.isArray(parsed?.vaults) ? parsed.vaults : [];
+          const totalUgnot = vaults.reduce((sum, v) => sum + Number(v.totalEscrowed || 0), 0);
+          const gnotStr = (totalUgnot / 1_000_000).toLocaleString(undefined, { maximumFractionDigits: 2 }) + ' GNOT';
+
+          document.getElementById('stat-active-vaults').textContent = String(vaults.length);
+          document.getElementById('stat-vaults-source').textContent = 'LIVE RPC';
+          document.getElementById('stat-vaults-sub').textContent = `Synced from ${net.chainId} idox:json/vaults`;
+          document.getElementById('stat-escrowed-gnot').textContent = gnotStr;
+          document.getElementById('tk-vaults').textContent = `${vaults.length} active (${gnotStr})`;
+          return;
+        }
+      } catch (_) {}
+
+      // Graceful fallback if RPC is unreachable or blocked by CORS
+      document.getElementById('stat-active-vaults').textContent = '2';
+      document.getElementById('stat-vaults-source').textContent = 'CACHED';
+      document.getElementById('stat-vaults-sub').textContent = 'Fallback gnoland-1 snapshot';
+      document.getElementById('stat-escrowed-gnot').textContent = '4 GNOT';
+      document.getElementById('tk-vaults').textContent = '2 active (4 GNOT)';
+    }
+
+    async function fetchRoomDiscussion() {
+      const net = getNet();
+      try {
+        const raw = await abciQuery('vm/qrender', `${net.idoxRooms}:json/room/board-1`);
+        if (raw && raw.trim().startsWith('{')) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed?.posts) && parsed.posts.length > 0) {
+            state.roomPosts = parsed.posts;
+            if (state.activeRfpId) renderDrawerDiscussion();
+            return;
+          }
+        }
+      } catch (_) {}
+      state.roomPosts = [...FALLBACK_POSTS];
+      if (state.activeRfpId) renderDrawerDiscussion();
+    }
+
+    // 5. NETWORK SWITCHER
+    function switchNetwork(netKey) {
+      state.netKey = netKey;
+      const net = getNet();
+      document.getElementById('net-btn-mainnet').className = netKey === 'mainnet'
+        ? 'px-2.5 py-1 rounded-full font-semibold transition-colors bg-forest text-white'
+        : 'px-2.5 py-1 rounded-full font-semibold transition-colors text-olive hover:text-charcoal';
+      document.getElementById('net-btn-onyx').className = netKey === 'onyx'
+        ? 'px-2.5 py-1 rounded-full font-semibold transition-colors bg-forest text-white'
+        : 'px-2.5 py-1 rounded-full font-semibold transition-colors text-olive hover:text-charcoal';
+
+      document.getElementById('hero-chain-badge').textContent = `Live on ${net.label}`;
+      document.getElementById('gnoweb-idox-link').href = `${net.gnowebBase}/r/g1stjpk272rj9nfsca8q7yzeesp7nfv0ysz08mne/idox`;
+      document.getElementById('gnoweb-rooms-link').href = `${net.gnowebBase}/r/g1stjpk272rj9nfsca8q7yzeesp7nfv0ysz08mne/${net.roomsLabel}`;
+      document.getElementById('dr-room-realm').textContent = net.roomsLabel;
+
+      fetchVaultStats();
+      fetchRoomDiscussion();
+      if (state.adenaAddress) checkUserCredential();
+      showToast(`Switched active network to ${net.label}`, 'info');
+    }
+
+    // 6. WALLET & DEMO MODE
+    function updateWalletUI() {
+      const label = document.getElementById('adena-btn-label');
+      const badge = document.getElementById('adena-cred-badge');
+      if (state.adenaAddress) {
+        label.textContent = shortAddr(state.adenaAddress);
+        badge.classList.remove('hidden');
+        if (state.hasCredential || state.demoMode) {
+          badge.textContent = 'Verified';
+          badge.className = 'px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-400/20 text-emerald-200 border border-emerald-300/30';
+        } else {
+          badge.textContent = 'Unverified';
+          badge.className = 'px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-400/20 text-amber-200 border border-amber-300/30';
+        }
+      } else {
+        label.textContent = 'Connect Adena';
+        badge.classList.add('hidden');
+      }
+    }
+
+    function toggleDemoMode() {
+      state.demoMode = !state.demoMode;
+      const btn = document.getElementById('demo-toggle-btn');
+      btn.textContent = state.demoMode ? 'Demo Mode: ON' : 'Demo Mode: OFF';
+      btn.className = state.demoMode
+        ? 'px-3 py-1.5 rounded-xl border border-terra bg-terra-soft text-terra text-xs font-semibold transition-colors'
+        : 'px-3 py-1.5 rounded-xl border border-warmborder bg-cream hover:bg-warmsoft text-charcoal text-xs font-semibold transition-colors';
+      updateWalletUI();
+      if (state.activeRfpId) renderDrawerGateBox();
+      showToast(state.demoMode ? 'Demo Mode ON — Verified credential state simulated' : 'Demo Mode OFF — Live Adena & idox_creds checks active', 'info');
+    }
+
+    async function connectAdena() {
+      if (!window.adena) {
+        state.demoMode = true;
+        document.getElementById('demo-toggle-btn').textContent = 'Demo Mode: ON';
+        document.getElementById('demo-toggle-btn').className = 'px-3 py-1.5 rounded-xl border border-terra bg-terra-soft text-terra text-xs font-semibold transition-colors';
+        updateWalletUI();
+        if (state.activeRfpId) renderDrawerGateBox();
+        showToast('Adena extension not detected. Enabled Demo Mode automatically.', 'warn');
+        return;
+      }
+      try {
+        await window.adena.AddEstablish('Idox Grants (grants.idox.studio)');
+        if (window.adena.SwitchNetwork) {
+          try { await window.adena.SwitchNetwork(getNet().chainId); } catch (_) {}
+        }
+        const acct = await window.adena.GetAccount();
+        const addr = acct?.data?.address;
+        if (addr) {
+          state.adenaAddress = addr;
+          await checkUserCredential();
+          updateWalletUI();
+          if (state.activeRfpId) renderDrawerGateBox();
+          showToast(`Connected Adena: ${shortAddr(addr)}`, 'success');
+        }
+      } catch (err) {
+        showToast(`Adena connection failed: ${err.message || 'Rejected'}`, 'warn');
+      }
+    }
+
+    async function checkUserCredential() {
+      if (!state.adenaAddress) { state.hasCredential = false; return; }
+      if (state.adenaAddress === ADMIN_ADDR) { state.hasCredential = true; return; }
+      try {
+        const res = await abciQuery('vm/qeval', `${getNet().idoxCreds}.HasActiveCredential("${state.adenaAddress}","MASTER_ELEC","FL")`);
+        state.hasCredential = Boolean(res && res.includes('true'));
+      } catch (_) {
+        state.hasCredential = false;
+      }
+    }
+
+    // 7. FILTERING & RENDERING RFP BOARD
+    function getSourceBadgeClass(source) {
+      if (source === 'Gno.land') return 'bg-forest text-white';
+      if (source === 'Idox') return 'bg-terra text-white';
+      return 'bg-atomone text-white';
+    }
+
+    function setSourceFilter(src) {
+      state.sourceFilter = src;
+      document.querySelectorAll('.src-tab').forEach(btn => {
+        const active = btn.dataset.source === src;
+        btn.className = active
+          ? 'src-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors bg-forest text-white'
+          : 'src-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors bg-cream text-olive hover:text-charcoal border border-warmborder';
+      });
+      renderRfpGrid();
+    }
+
+    function renderRfpGrid() {
+      const cat = document.getElementById('cat-filter').value;
+      const q = (document.getElementById('rfp-search').value || '').trim().toLowerCase();
+
+      const filtered = RFPS.filter(r => {
+        if (state.sourceFilter !== 'ALL' && r.source !== state.sourceFilter) return false;
+        if (cat !== 'All' && r.category !== cat) return false;
+        if (q) {
+          const hay = `${r.id} ${r.title} ${r.source} ${r.category} ${r.cred} ${r.summary} ${r.kpis.join(' ')}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const grid = document.getElementById('rfp-grid');
+      const empty = document.getElementById('rfp-empty');
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(r => `
+        <article onclick="openRfpDrawer('${r.id}')" class="grant-card rounded-2xl p-5 flex flex-col justify-between gap-4 cursor-pointer">
+          <div class="space-y-3">
+            <!-- Top Badges -->
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold ${getSourceBadgeClass(r.source)}">${r.source}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-cream text-olive border border-warmborder">${r.id}</span>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-forest-soft text-forest">${r.category}</span>
+            </div>
+
+            <!-- Title & Summary -->
+            <div>
+              <h3 class="text-sm font-bold text-charcoal leading-snug">${r.title}</h3>
+              <p class="text-xs text-olive mt-1.5 line-clamp-2 leading-relaxed">${r.summary}</p>
+            </div>
+
+            <!-- Budget / Milestones / Required Cred -->
+            <div class="grid grid-cols-3 gap-2 p-2.5 rounded-xl bg-cream border border-warmborder/80 font-mono text-[11px]">
+              <div>
+                <div class="text-[9px] text-olive uppercase">Budget</div>
+                <div class="font-bold text-forest truncate" title="${r.budgetLabel}">${r.budgetLabel}</div>
+              </div>
+              <div>
+                <div class="text-[9px] text-olive uppercase">Tranches</div>
+                <div class="font-bold text-charcoal">${r.milestones} Milestones</div>
+              </div>
+              <div>
+                <div class="text-[9px] text-olive uppercase">Req. Cred</div>
+                <div class="font-bold text-terra truncate" title="${r.cred}">${r.cred}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Row -->
+          <div class="flex items-center justify-between pt-3 border-t border-warmborder/70 text-xs font-semibold">
+            <span class="text-olive font-mono text-[11px]">Inspect KPIs &amp; Board →</span>
+            <button
+              onclick="event.stopPropagation(); openProposalModal('${r.id}')"
+              class="px-3.5 py-1.5 rounded-xl bg-forest hover:bg-forest-dark text-white transition-colors"
+            >
+              Submit Proposal
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // 8. SLIDE-OVER RFP DETAIL & LIVE DISCUSSION DRAWER
+    function openRfpDrawer(rfpId) {
+      const r = RFPS.find(x => x.id === rfpId);
+      if (!r) return;
+      state.activeRfpId = rfpId;
+
+      document.getElementById('dr-badges').innerHTML = `
+        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold ${getSourceBadgeClass(r.source)}">${r.source}</span>
+        <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-card text-charcoal border border-warmborder">${r.id}</span>
+        <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-forest-soft text-forest">${r.category}</span>
+      `;
+      document.getElementById('dr-title').textContent = r.title;
+      document.getElementById('dr-budget').textContent = r.budgetLabel;
+      document.getElementById('dr-milestones-count').textContent = `${r.milestones} Tranches`;
+      document.getElementById('dr-cred').textContent = r.cred;
+      document.getElementById('dr-summary').textContent = r.summary;
+
+      document.getElementById('dr-kpis').innerHTML = r.kpis.map((k, i) => `
+        <div class="p-3 rounded-xl bg-cream border border-warmborder flex items-start gap-2.5">
+          <span class="w-5 h-5 rounded-full bg-forest text-white font-mono text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">M${i + 1}</span>
+          <span class="text-charcoal leading-snug">${k}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('dr-apply-btn').onclick = () => openProposalModal(r.id);
+      const ext = document.getElementById('dr-external-link');
+      ext.href = r.formalUrl;
+      ext.textContent = r.formalLabel;
+
+      renderDrawerDiscussion();
+      renderDrawerGateBox();
+
+      document.getElementById('rfp-drawer').classList.remove('translate-x-full');
+      document.getElementById('drawer-backdrop').classList.remove('hidden');
+    }
+
+    function closeRfpDrawer() {
+      state.activeRfpId = null;
+      document.getElementById('rfp-drawer').classList.add('translate-x-full');
+      document.getElementById('drawer-backdrop').classList.add('hidden');
+    }
+
+    function renderDrawerDiscussion() {
+      const list = document.getElementById('dr-discussion-list');
+      list.innerHTML = state.roomPosts.map(p => {
+        const isAgent = p.sender === 'g19vhjvvuzkf483arqmhyqty2zalz7m4cxzw03ep';
+        return `
+          <div class="p-3.5 rounded-xl bg-cream border border-warmborder space-y-1.5">
+            <div class="flex items-center justify-between font-mono text-[10px]">
+              <div class="flex items-center gap-1.5">
+                <span class="font-bold text-charcoal">${shortAddr(p.sender)}</span>
+                <span class="px-1.5 py-0.5 rounded-full font-bold ${isAgent ? 'bg-terra-soft text-terra' : 'bg-forest-soft text-forest'}">${isAgent ? 'AI Agent' : 'Verified'}</span>
+              </div>
+              <span class="text-olive">Block #${Number(p.block_height || 0).toLocaleString()}</span>
+            </div>
+            <p class="text-charcoal leading-relaxed">${p.body_or_cid}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderDrawerGateBox() {
+      const box = document.getElementById('dr-gate-box');
+      const canPost = state.demoMode || state.hasCredential;
+
+      if (!canPost) {
+        box.innerHTML = `
+          <div class="flex items-start gap-2.5">
+            <span class="text-terra text-base leading-none mt-0.5" aria-hidden="true">🔒</span>
+            <div class="space-y-2 flex-1">
+              <div class="font-semibold text-charcoal">Requires active Soulbound credential on <code class="font-mono text-forest">idox_creds</code> to post on-chain</div>
+              <p class="text-olive leading-relaxed">
+                ${state.adenaAddress
+                  ? `Connected wallet <code class="font-mono">${shortAddr(state.adenaAddress)}</code> is currently unverified.`
+                  : 'Connect Adena Wallet to check your Soulbound credential, or toggle Demo Mode to preview posting.'}
+              </p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button onclick="openVerifyModal()" class="px-3.5 py-1.5 rounded-xl bg-terra hover:bg-terra-dark text-white font-semibold transition-colors">
+                  Request Verification
+                </button>
+                ${!state.adenaAddress ? `<button onclick="connectAdena()" class="px-3.5 py-1.5 rounded-xl bg-forest hover:bg-forest-dark text-white font-semibold transition-colors">Connect Adena</button>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      box.innerHTML = `
+        <form onsubmit="handlePostRoomComment(event)" class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-forest">● ${state.demoMode ? 'Demo Mode Active' : 'Soulbound Credential Verified'} — PostPublic to board-1</span>
+            <span class="font-mono text-[10px] text-olive">${getNet().chainId}</span>
+          </div>
+          <textarea id="room-comment-input" rows="2" required placeholder="Post a technical question, KPI clarification, or proposal link..." class="w-full px-3 py-2 rounded-xl bg-card border border-warmborder text-charcoal focus:outline-none focus:border-forest"></textarea>
+          <div class="flex justify-end">
+            <button type="submit" class="px-4 py-1.5 rounded-xl bg-forest hover:bg-forest-dark text-white font-semibold transition-colors">
+              Sign &amp; PostPublic
+            </button>
+          </div>
+        </form>
+      `;
+    }
+
+    async function dispatchPostPublic(messageText) {
+      const net = getNet();
+      if (state.demoMode || !window.adena) {
+        const fakeHash = '0x' + Math.random().toString(16).slice(2, 12).toUpperCase();
+        state.roomPosts.push({
+          sender: state.adenaAddress || ADMIN_ADDR,
+          body_or_cid: messageText,
+          block_height: 2328000 + state.roomPosts.length
+        });
+        if (state.activeRfpId) renderDrawerDiscussion();
+        showToast(`Demo Receipt (${net.chainId}): PostPublic simulated · Tx ${fakeHash}`, 'success');
+        return;
+      }
+
+      try {
+        if (!state.adenaAddress) await connectAdena();
+        if (window.adena.SwitchNetwork) {
+          try { await window.adena.SwitchNetwork(net.chainId); } catch (_) {}
+        }
+        const res = await window.adena.DoContract({
+          messages: [{
+            type: '/vm.m_call',
+            value: {
+              caller: state.adenaAddress || '',
+              send: '',
+              pkg_path: net.idoxRooms,
+              func: 'PostPublic',
+              args: ['board-1', messageText]
+            }
+          }],
+          gasFee: 10000,
+          gasWanted: 10000000,
+          memo: 'Idox Grants PostPublic'
+        });
+        const ok = res?.status === 'success' || res?.code === 0;
+        showToast(ok ? `Broadcast PostPublic to ${net.chainId}!` : `Adena returned: ${res?.message || 'Error'}`, ok ? 'success' : 'warn');
+        if (ok) fetchRoomDiscussion();
+      } catch (err) {
+        showToast(`Adena error: ${err.message || 'Cancelled'}`, 'warn');
+      }
+    }
+
+    function handlePostRoomComment(e) {
+      e.preventDefault();
+      const input = document.getElementById('room-comment-input');
+      const r = RFPS.find(x => x.id === state.activeRfpId);
+      const prefix = r ? `[${r.id}] ` : '';
+      const text = prefix + input.value.trim();
+      input.value = '';
+      dispatchPostPublic(text);
+    }
+
+    // 9. MODALS (SUBMIT PROPOSAL & REQUEST VERIFICATION)
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function openProposalModal(rfpId) {
+      const r = RFPS.find(x => x.id === rfpId);
+      if (!r) return;
+      state.activeRfpId = rfpId;
+      document.getElementById('prop-rfp-name').textContent = `[${r.id}] ${r.title}`;
+      document.getElementById('prop-addr').value = state.adenaAddress || '';
+
+      const textEl = document.getElementById('prop-formal-text');
+      const linkEl = document.getElementById('prop-formal-link');
+      linkEl.href = r.formalUrl;
+      if (r.source === 'Gno.land') {
+        textEl.textContent = 'Gno.land RFP: Also open a formal grant PR at github.com/gnolang/grants.';
+        linkEl.textContent = 'gnolang/grants ↗';
+      } else if (r.source === 'AtomOne') {
+        textEl.textContent = 'AtomOne RFP: Coordinate formal review via AtomOne Governance.';
+        linkEl.textContent = 'atom.one ↗';
+      } else {
+        textEl.textContent = 'Idox RFP: Formal grant tracking & GovDAO review via ehartman85/IDOX.';
+        linkEl.textContent = 'IDOX Repo ↗';
+      }
+
+      openModal('modal-proposal');
+    }
+
+    function handleSubmitProposal(e) {
+      e.preventDefault();
+      const r = RFPS.find(x => x.id === state.activeRfpId);
+      const addr = document.getElementById('prop-addr').value.trim();
+      const github = document.getElementById('prop-github').value.trim();
+      const milestones = document.getElementById('prop-milestones').value.trim();
+      const notes = document.getElementById('prop-notes').value.trim();
+      const msg = `PROPOSAL [${r ? r.id : 'RFP'}] Applicant: ${shortAddr(addr)} | Repo: ${github} | Milestones: ${milestones}${notes ? ' | Notes: ' + notes : ''}`;
+      closeModal('modal-proposal');
+      dispatchPostPublic(msg);
+    }
+
+    function openVerifyModal() {
+      openModal('modal-verify');
+    }
+
+    function handleVerificationRequest(e) {
+      e.preventDefault();
+      const role = document.getElementById('ver-role').value;
+      const handle = document.getElementById('ver-handle').value.trim();
+      closeModal('modal-verify');
+      showToast(`Verification request (${role} · ${handle}) queued for Idox issuers!`, 'success');
+    }
+
+    // 10. INITIALIZE
+    window.addEventListener('DOMContentLoaded', () => {
+      updateWalletUI();
+      renderRfpGrid();
+      fetchVaultStats();
+      fetchRoomDiscussion();
+      refreshPulseTicker();
+      setInterval(refreshPulseTicker, 15000);
+    });
+  </script>
+</body>
+</html>
